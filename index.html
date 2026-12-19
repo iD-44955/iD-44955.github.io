@@ -339,6 +339,13 @@
   .marquee{max-width:none;width:100%}
   .marquee .tech-box{width:84px;height:84px}
   .marquee .tech-box img{width:52px;height:52px}
+
+  /* light tiles in light theme */
+  [data-theme="light"] .tech-box,[data-theme="light"] .skill-box{
+    background:rgba(255,255,255,.55);border:1px solid rgba(16,60,40,.10);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 30px rgba(20,80,50,.12);
+    backdrop-filter:blur(14px) saturate(160%)}
+  [data-theme="light"] .mt{color:#0a9d58}
 </style>
 </head>
 <body>
