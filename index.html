@@ -12,6 +12,16 @@
     var t=q||localStorage.getItem('par3a-theme')||'dark';
     document.documentElement.dataset.theme=t;
   })();
+
+  document.querySelectorAll('.vs-folder').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.vs-folder').forEach(function(x){x.classList.remove('active')});
+      document.querySelectorAll('.vs-pane').forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      document.querySelector('.vs-pane[data-pane="'+b.dataset.pane+'"]').classList.add('active');
+      document.getElementById('vsTab').textContent=b.textContent.replace('▸','').trim().replace(/ /g,'-')+'.md';
+    });
+  });
 </script>
 <style>
   @font-face{font-family:Vazirmatn;src:local("Vazirmatn"),local("Vazirmatn Regular");font-weight:400}
@@ -374,6 +384,60 @@
   /* restore original fading grid background */
   .bg .grid{-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 38%,#000 30%,transparent 78%);
     mask-image:radial-gradient(ellipse 90% 70% at 50% 38%,#000 30%,transparent 78%)}
+
+  /* VS Code window */
+  .vscode{max-width:1080px;margin:34px auto 0;border-radius:16px;overflow:hidden;text-align:right;
+    background:#1e1e2e;border:1px solid rgba(255,255,255,.12);box-shadow:0 34px 80px rgba(0,0,0,.45);
+    font-family:"Cascadia Code",Consolas,"Courier New",Vazirmatn,monospace}
+  [data-theme="light"] .vscode{background:#f6f8f7;border-color:rgba(10,60,40,.14);box-shadow:0 30px 70px rgba(20,80,50,.20)}
+  .vs-title{display:flex;align-items:center;gap:16px;padding:11px 16px;background:#181825;color:#a6adc8;font-size:12.5px;direction:ltr}
+  [data-theme="light"] .vs-title{background:#e7ede9;color:#4a5a52}
+  .vs-dots{display:flex;gap:7px}.vs-dots i{width:12px;height:12px;border-radius:50%;background:#f38ba8}
+  .vs-dots i:nth-child(2){background:#f9e2af}.vs-dots i:nth-child(3){background:#a6e3a1}
+  .vs-name{flex:1;text-align:center}
+  .vs-body{display:grid;grid-template-columns:250px 1fr;min-height:380px}
+  .vs-side{background:#181825;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+  [data-theme="light"] .vs-side{background:#eef3f0}
+  .vs-explorer{font-size:11px;letter-spacing:2px;color:#7f849c;padding:0 10px 10px;direction:ltr;text-align:left}
+  .vs-root{font-size:13px;font-weight:700;color:#cdd6f4;padding:4px 10px}
+  [data-theme="light"] .vs-root{color:#24352c}
+  .vs-folder{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border:0;border-radius:8px;
+    background:transparent;color:#a6adc8;font-family:inherit;font-size:14.5px;cursor:pointer;text-align:right;transition:.15s}
+  [data-theme="light"] .vs-folder{color:#4a5a52}
+  .vs-folder:hover{background:rgba(255,255,255,.06)}
+  .vs-folder.active{background:rgba(61,220,132,.14);color:#3ddc84}
+  [data-theme="light"] .vs-folder.active{background:rgba(10,157,88,.12);color:#0a7d4c}
+  .vs-folder .fi{color:#f9e2af;font-size:12px}
+  .vs-side-foot{margin-top:auto;padding:10px;font-size:11px;color:#7f849c;direction:ltr;text-align:left}
+  .vs-editor{display:flex;flex-direction:column;background:#1e1e2e}
+  [data-theme="light"] .vs-editor{background:#fbfcfb}
+  .vs-tabs{display:flex;background:#181825}
+  [data-theme="light"] .vs-tabs{background:#e7ede9}
+  .vs-tab{padding:10px 22px;font-size:13.5px;color:#cdd6f4;background:#1e1e2e;border-top:2px solid #3ddc84}
+  [data-theme="light"] .vs-tab{color:#24352c;background:#fbfcfb}
+  .vs-code{flex:1;padding:24px 30px;counter-reset:ln}
+  .vs-pane{display:none}
+  .vs-pane.active{display:block;animation:vsin .25s ease}
+  @keyframes vsin{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  .vs-pane p{position:relative;padding:5px 44px 5px 0;font-size:16.5px;line-height:1.9;color:#cdd6f4}
+  [data-theme="light"] .vs-pane p{color:#24352c}
+  .vs-pane p::before{counter-increment:ln;content:counter(ln);position:absolute;right:0;width:30px;
+    text-align:left;color:#585b70;font-size:13px;direction:ltr}
+  .vs-pane .cm{color:#7f849c}
+  .vs-pane .kw{color:#3ddc84;font-weight:700}
+  [data-theme="light"] .vs-pane .kw{color:#0a7d4c}
+  .vs-pane a{color:#89b4fa;text-decoration:none;direction:ltr;display:inline-block}
+  .vs-pane a:hover{text-decoration:underline}
+  .vs-status{display:flex;gap:22px;padding:7px 16px;background:#0a7d4c;color:#eafff3;font-size:12px}
+  .vs-status-end{margin-inline-start:auto}
+  @media(max-width:760px){
+    .vs-body{grid-template-columns:1fr}
+    .vs-side{flex-direction:row;flex-wrap:wrap;padding:12px}
+    .vs-explorer,.vs-root,.vs-side-foot{display:none}
+    .vs-folder{width:auto;font-size:13.5px;padding:8px 12px}
+    .vs-code{padding:18px 16px}.vs-pane p{font-size:15px;padding-right:36px}
+    .vs-menu{display:none}
+  }
 </style>
 </head>
 <body>
@@ -427,29 +491,64 @@
   <div class="marquee-wrap"><div class="marquee"><div class="track"><span class="tech-box glass"><img src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img src="icons/php.svg" alt="PHP"><small>PHP</small></span><span class="tech-box glass"><img src="icons/html5.svg" alt="HTML5"><small>HTML5</small></span><span class="tech-box glass"><img src="icons/css3.svg" alt="CSS3"><small>CSS3</small></span><span class="tech-box glass"><img src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img src="icons/postgresql.svg" alt="PostgreSQL"><small>PostgreSQL</small></span><span class="tech-box glass"><img src="icons/sqlite.svg" alt="SQLite"><small>SQLite</small></span><span class="tech-box glass"><img src="icons/fastapi.svg" alt="FastAPI"><small>FastAPI</small></span><span class="tech-box glass"><img src="icons/selenium.svg" alt="Selenium"><small>Selenium</small></span><span class="tech-box glass"><img src="icons/opencv.svg" alt="OpenCV"><small>OpenCV</small></span><span class="tech-box glass"><img src="icons/numpy.svg" alt="NumPy"><small>NumPy</small></span><span class="tech-box glass"><img src="icons/pandas.svg" alt="Pandas"><small>Pandas</small></span><span class="tech-box glass"><img src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img src="icons/github.svg" alt="GitHub"><small>GitHub</small></span><span class="tech-box glass"><img src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><img src="icons/docker.svg" alt="Docker"><small>Docker</small></span><span class="tech-box glass"><img src="icons/vscode.svg" alt="VS Code"><small>VS Code</small></span><span class="tech-box glass"><img src="icons/instagram.svg" alt="Instagram"><small>Instagram</small></span><span class="tech-box glass"><img src="icons/cloudflare.svg" alt="Cloudflare"><small>Cloudflare</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span><span class="tech-box glass"><img src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img src="icons/php.svg" alt="PHP"><small>PHP</small></span><span class="tech-box glass"><img src="icons/html5.svg" alt="HTML5"><small>HTML5</small></span><span class="tech-box glass"><img src="icons/css3.svg" alt="CSS3"><small>CSS3</small></span><span class="tech-box glass"><img src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img src="icons/postgresql.svg" alt="PostgreSQL"><small>PostgreSQL</small></span><span class="tech-box glass"><img src="icons/sqlite.svg" alt="SQLite"><small>SQLite</small></span><span class="tech-box glass"><img src="icons/fastapi.svg" alt="FastAPI"><small>FastAPI</small></span><span class="tech-box glass"><img src="icons/selenium.svg" alt="Selenium"><small>Selenium</small></span><span class="tech-box glass"><img src="icons/opencv.svg" alt="OpenCV"><small>OpenCV</small></span><span class="tech-box glass"><img src="icons/numpy.svg" alt="NumPy"><small>NumPy</small></span><span class="tech-box glass"><img src="icons/pandas.svg" alt="Pandas"><small>Pandas</small></span><span class="tech-box glass"><img src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img src="icons/github.svg" alt="GitHub"><small>GitHub</small></span><span class="tech-box glass"><img src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><img src="icons/docker.svg" alt="Docker"><small>Docker</small></span><span class="tech-box glass"><img src="icons/vscode.svg" alt="VS Code"><small>VS Code</small></span><span class="tech-box glass"><img src="icons/instagram.svg" alt="Instagram"><small>Instagram</small></span><span class="tech-box glass"><img src="icons/cloudflare.svg" alt="Cloudflare"><small>Cloudflare</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span></div></div></div>
 
   <section id="about">
-    <div class="about">
-      <div>
-        <div class="kicker">درباره من</div>
-        <h2>محصول می‌سازم،<br>نه فقط کد می‌نویسم</h2>
-        <p>قیمت و مهلت قبل از شروع مشخص است؛ اول نسخه‌ای می‌بینی که واقعاً کار می‌کند.</p>
-        <a class="btn ghost" style="margin-top:28px;display:inline-block" href="https://t.me/iD_44955">بیشتر بدان ↗</a>
+    <div class="kicker">درباره من</div>
+    <h2>محصول می‌سازم، نه فقط کد می‌نویسم</h2>
+    <div class="vscode">
+      <div class="vs-title">
+        <span class="vs-dots"><i></i><i></i><i></i></span>
+        <span class="vs-name">PAR3A — Visual Studio Code</span>
+        <span class="vs-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View&nbsp;&nbsp;Run</span>
       </div>
-      <div class="stats">
-        <div class="stat glass">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
-          <div><b>ربات تلگرام</b><span>مینی‌اپ، پرداخت، پنل مدیریت</span></div>
-        </div>
-        <div class="stat glass">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
-          <div><b>فروشگاه</b><span>وردپرس و ووکامرس</span></div>
-        </div>
-        <div class="stat glass">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>
-          <div><b>اتوماسیون</b><span>اسکرپینگ و گزارش خودکار</span></div>
-        </div>
-        <div class="stat glass">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-          <div><b>ابزار ویندوزی</b><span>برنامه دسکتاپ و پردازش تصویر</span></div>
+      <div class="vs-body">
+        <aside class="vs-side">
+          <div class="vs-explorer">EXPLORER</div>
+          <div class="vs-root">▾ PAR3A</div>
+          <button class="vs-folder active" data-pane="about"><span class="fi">▸</span> درباره من</button>
+          <button class="vs-folder" data-pane="skills"><span class="fi">▸</span> مهارت‌های من</button>
+          <button class="vs-folder" data-pane="projects"><span class="fi">▸</span> پروژه‌های من</button>
+          <button class="vs-folder" data-pane="wip"><span class="fi">▸</span> پروژه‌های در حال انجام</button>
+          <div class="vs-side-foot">UTF-8&nbsp;&nbsp;·&nbsp;&nbsp;Persian&nbsp;&nbsp;·&nbsp;&nbsp;Ln 1, Col 1</div>
+        </aside>
+        <div class="vs-editor">
+          <div class="vs-tabs"><span class="vs-tab active" id="vsTab">درباره-من.md</span></div>
+          <div class="vs-code" id="vsCode">
+            <div class="vs-pane active" data-pane="about">
+              <p><span class="cm"># درباره من</span></p>
+              <p>من <b class="grn">پارسا</b> هستم؛ برنامه‌نویس فریلنس.</p>
+              <p>ربات تلگرام، فروشگاه وردپرسی و اتوماسیون با پایتون می‌سازم.</p>
+              <p>قیمت و مهلت قبل از شروع مشخص است؛ اول نسخه‌ای می‌بینی که واقعاً کار می‌کند.</p>
+              <p><span class="cm">// ارتباط</span></p>
+              <p>تلگرام: <a href="https://t.me/iD_44955">t.me/iD_44955</a></p>
+              <p>گیت‌هاب: <a href="https://github.com/iD-44955">github.com/iD-44955</a></p>
+            </div>
+            <div class="vs-pane" data-pane="skills">
+              <p><span class="cm"># مهارت‌های من</span></p>
+              <p><span class="kw">ربات و مینی‌اپ:</span> Telegram Bot API، پرداخت، پنل مدیریت</p>
+              <p><span class="kw">فروشگاه:</span> WordPress، WooCommerce، PHP</p>
+              <p><span class="kw">اتوماسیون:</span> Python، اسکرپینگ، Selenium، گزارش خودکار</p>
+              <p><span class="kw">وب:</span> JavaScript، HTML، CSS، FastAPI</p>
+              <p><span class="kw">داده:</span> MySQL، PostgreSQL، SQLite، Pandas، NumPy</p>
+              <p><span class="kw">ابزار:</span> Linux، Docker، Git، MetaTrader 5، OpenCV</p>
+            </div>
+            <div class="vs-pane" data-pane="projects">
+              <p><span class="cm"># پروژه‌های من</span></p>
+              <p><span class="kw">QuizirBot</span> — بانک آزمون آنلاین با مینی‌اپ تلگرام</p>
+              <p>&nbsp;&nbsp;<a href="https://t.me/QuizirBot">t.me/QuizirBot</a></p>
+              <p><span class="kw">فروشگاه محسنی</span> — فروشگاه ووکامرسی</p>
+              <p>&nbsp;&nbsp;<a href="https://mohsenistore.ir">mohsenistore.ir</a></p>
+              <p><span class="kw">بات نرخ طلا و ارز</span> — قیمت لحظه‌ای در تلگرام</p>
+              <p><span class="kw">FaceAuth</span> — ورود با چهره، برنامه ویندوزی</p>
+              <p><span class="kw">پنل معاملاتی MT4</span> — اکسپرت و اندیکاتور</p>
+            </div>
+            <div class="vs-pane" data-pane="wip">
+              <p><span class="cm"># پروژه‌های در حال انجام</span></p>
+              <p><span class="kw">QuizirBot</span> — توسعه بانک سؤال و مینی‌اپ</p>
+              <p><span class="kw">همین سایت</span> — نمونه‌کارهای بیشتر به‌زودی</p>
+              <p><span class="cm">// پروژه‌ای داری؟</span></p>
+              <p><a href="https://t.me/iD_44955">ثبت سفارش در تلگرام ↗</a></p>
+            </div>
+          </div>
+          <div class="vs-status"><span>⎇ main</span><span>✓ 0 errors</span><span class="vs-status-end">PAR3A</span></div>
         </div>
       </div>
     </div>
@@ -575,6 +674,16 @@
     var t=d.dataset.theme==='dark'?'light':'dark';
     d.dataset.theme=t;
     localStorage.setItem('par3a-theme',t);
+  });
+
+  document.querySelectorAll('.vs-folder').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.vs-folder').forEach(function(x){x.classList.remove('active')});
+      document.querySelectorAll('.vs-pane').forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      document.querySelector('.vs-pane[data-pane="'+b.dataset.pane+'"]').classList.add('active');
+      document.getElementById('vsTab').textContent=b.textContent.replace('▸','').trim().replace(/ /g,'-')+'.md';
+    });
   });
 </script>
 </body>
