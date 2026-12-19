@@ -346,6 +346,12 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 30px rgba(20,80,50,.12);
     backdrop-filter:blur(14px) saturate(160%)}
   [data-theme="light"] .mt{color:#0a9d58}
+
+  /* code card right of portrait, image shifted left */
+  .portrait img.face{right:auto;left:2%;transform:none}
+  .halo{inset:6% auto auto 0}
+  .code-card{left:auto;right:-6%;top:15%}
+  @media(max-width:900px){.code-card{right:0}}
 </style>
 </head>
 <body>
@@ -374,7 +380,7 @@
   <div class="hero">
     <div>
       <span class="badge glass">برنامه‌نویس فریلنس</span>
-      <h1>سلام، من <span class="grn">پارسا</span> هستم؛<br>ربات و فروشگاه می‌سازم.</h1>
+      <h1>درود، من <span class="grn">پارسا</span> هستم</h1>
       <p class="lead">ربات تلگرام، فروشگاه وردپرسی و اتوماسیون با پایتون می‌سازم.</p>
       <div class="hero-cta">
         <a class="btn" href="#work">دیدن نمونه‌کارها ↗</a>
