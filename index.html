@@ -471,6 +471,11 @@
 
   .proj-scroll{padding:6px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 70px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 70px),transparent 100%)}
   .proj-fade{display:none}
+
+  /* calmer green, darker dark theme */
+  :root,[data-theme="dark"]{--bg:#050807;--glow1:rgba(34,197,94,.13);--glow2:rgba(20,184,166,.09);--glow3:rgba(34,197,94,.10)}
+  [data-theme="dark"] .halo{opacity:.55}
+  [data-theme="dark"] .bg .blob{opacity:.65}
 </style>
 </head>
 <body>
