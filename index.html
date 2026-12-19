@@ -319,6 +319,20 @@
   .skill-box .mt{font-size:26px}
   .tech-box{width:50px;height:50px}
   @media(max-width:640px){.tech-box{width:44px;height:44px}.mt{font-size:15px}}
+
+  /* slow logo marquee, left to right */
+  .marquee{overflow:hidden;direction:ltr;max-width:560px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee .track{display:flex;gap:14px;width:max-content;padding:6px 0;
+    animation:slide-right 30s linear infinite;will-change:transform}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes slide-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .marquee .tech-box{width:76px;height:76px;border-radius:20px;flex:none}
+  .marquee .tech-box img{width:46px;height:46px}
+  .marquee .mt{font-size:24px}
+  @media(max-width:640px){.marquee{max-width:100%}.marquee .tech-box{width:62px;height:62px}.marquee .tech-box img{width:38px;height:38px}}
+  @media (prefers-reduced-motion: reduce){.marquee .track{animation:none}}
 </style>
 </head>
 <body>
@@ -355,7 +369,7 @@
       </div>
       <div class="tech">
         <div class="tlabel">ابزارهایی که با آن‌ها کار می‌کنم</div>
-        <div class="row tech-row"><span class="tech-box glass"><img src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span></div>
+        <div class="marquee"><div class="track"><span class="tech-box glass"><img src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span><span class="tech-box glass"><img src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span></div></div>
       </div>
     </div>
 
