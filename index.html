@@ -22,6 +22,19 @@
       document.getElementById('vsTab').textContent=b.textContent.replace('▸','').trim().replace(/ /g,'-')+'.md';
     });
   });
+
+  (function(){
+    var box=document.getElementById('projScroll');
+    if(!box) return;
+    box.addEventListener('wheel',function(e){
+      var max=box.scrollHeight-box.clientHeight;
+      var goingDown=e.deltaY>0, goingUp=e.deltaY<0;
+      if((goingDown&&box.scrollTop<max-1)||(goingUp&&box.scrollTop>1)){
+        e.preventDefault();
+        box.scrollTop+=e.deltaY;
+      }
+    },{passive:false});
+  })();
 </script>
 <style>
   @font-face{font-family:Vazirmatn;src:local("Vazirmatn"),local("Vazirmatn Regular");font-weight:400}
@@ -742,6 +755,19 @@
       document.getElementById('vsTab').textContent=b.textContent.replace('▸','').trim().replace(/ /g,'-')+'.md';
     });
   });
+
+  (function(){
+    var box=document.getElementById('projScroll');
+    if(!box) return;
+    box.addEventListener('wheel',function(e){
+      var max=box.scrollHeight-box.clientHeight;
+      var goingDown=e.deltaY>0, goingUp=e.deltaY<0;
+      if((goingDown&&box.scrollTop<max-1)||(goingUp&&box.scrollTop>1)){
+        e.preventDefault();
+        box.scrollTop+=e.deltaY;
+      }
+    },{passive:false});
+  })();
 </script>
 </body>
 </html>
