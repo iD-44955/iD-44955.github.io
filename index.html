@@ -488,6 +488,11 @@
   .contact .reach a{flex:1;min-width:210px;padding:12px 16px}
   @media(max-width:760px){.contact{flex-direction:column;align-items:stretch;text-align:center}
     .contact h2{text-align:center}.contact .reach{flex-direction:column}}
+
+  /* contact: no outer box, three separate boxes */
+  .contact{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+  .contact .reach{gap:18px}
+  .contact .reach a{padding:20px 22px;border-radius:20px}
 </style>
 </head>
 <body>
@@ -697,12 +702,6 @@
   </section>
 
   <div class="contact glass" id="contact">
-    <div>
-      <div class="kicker">با هم کار کنیم</div>
-      <h2>پروژه‌ای در ذهن داری؟</h2>
-      <p>کوتاه بنویس چه می‌خواهی؛ قیمت و زمانش را همان‌جا می‌گویم.</p>
-      <a class="btn" href="https://t.me/iD_44955">شروع گفتگو ↗</a>
-    </div>
     <div class="reach">
       <a class="glass" href="https://t.me/iD_44955">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
