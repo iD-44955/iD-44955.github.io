@@ -493,6 +493,11 @@
   .contact{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
   .contact .reach{gap:18px}
   .contact .reach a{padding:20px 22px;border-radius:20px}
+
+  /* contact boxes: flat, no sheen background */
+  .contact .reach a{background:rgba(255,255,255,.03)}
+  .contact .reach a::before,.contact .reach a::after{display:none}
+  [data-theme="light"] .contact .reach a{background:rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
