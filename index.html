@@ -849,7 +849,7 @@
 
 </div>
 <script>
-  document.getElementById('themeBtn').addEventListener('click',function(){
+  var _tb=document.getElementById('themeBtn');if(_tb)_tb.addEventListener('click',function(){
     var d=document.documentElement;
     var t=d.dataset.theme==='dark'?'light':'dark';
     d.dataset.theme=t;
