@@ -35,6 +35,18 @@
       }
     },{passive:false});
   })();
+
+  function vsShow(pane,label){
+    document.querySelectorAll('.vs-pane').forEach(function(x){x.classList.toggle('active',x.dataset.pane===pane)});
+    document.querySelectorAll('.vs-file,.vs-navbtn,.vs-folder').forEach(function(x){x.classList.toggle('active',x.dataset.pane===pane)});
+    if(label)document.getElementById('vsTab').textContent=label;
+  }
+  document.querySelectorAll('.vs-file').forEach(function(b){
+    b.addEventListener('click',function(){vsShow(b.dataset.pane,b.textContent.replace(/[^\w.\/-]/g,''))});
+  });
+  document.querySelectorAll('.vs-navbtn').forEach(function(b){
+    b.addEventListener('click',function(){vsShow(b.dataset.pane,null)});
+  });
 </script>
 <style>
   @font-face{font-family:Vazirmatn;src:local("Vazirmatn"),local("Vazirmatn Regular");font-weight:400}
@@ -527,6 +539,59 @@
 
   html{scrollbar-width:none}
   body::-webkit-scrollbar{display:none}
+
+  /* VS Code 3-column about, site theme */
+  .vscode{max-width:1240px}
+  .vs-title{gap:22px}
+  .vs-name{text-align:left;flex:none}
+  .vs-nav{display:flex;gap:6px;margin-inline-start:auto}
+  .vs-navbtn{background:transparent;border:0;color:#a6adc8;font-family:inherit;font-size:14px;
+    padding:8px 16px;cursor:pointer;border-bottom:2px solid transparent}
+  .vs-navbtn.active{color:#fff;border-bottom-color:#3ddc84}
+  [data-theme="light"] .vs-navbtn{color:#4a5a52}
+  [data-theme="light"] .vs-navbtn.active{color:#0d241a}
+  .vs-win{color:#7f849c;font-size:13px}
+  .vs-3col{grid-template-columns:230px 1fr 280px;direction:ltr}
+  .vs-tree{background:#181825;padding:20px 14px;display:flex;flex-direction:column;gap:4px;
+    font-size:14px;color:#a6adc8;text-align:left}
+  [data-theme="light"] .vs-tree{background:#eef3f0;color:#4a5a52}
+  .vs-tree-root{font-weight:700;color:#cdd6f4;padding:4px 8px 12px}
+  [data-theme="light"] .vs-tree-root{color:#24352c}
+  .vs-tree-dir{padding:6px 8px;color:#cdd6f4}
+  [data-theme="light"] .vs-tree-dir{color:#24352c}
+  .vs-file{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;
+    font-family:inherit;font-size:14px;padding:8px 14px 8px 30px;border-radius:8px;cursor:pointer}
+  .vs-file:hover{background:rgba(255,255,255,.06)}
+  .vs-file.active{background:rgba(61,220,132,.14);color:#3ddc84}
+  .vs-tree-item{padding:6px 14px 6px 30px;opacity:.8}
+  .vs-tree-term{margin-top:22px;padding:8px;border-top:1px solid rgba(255,255,255,.08)}
+  .vs-ready{margin-top:auto;background:rgba(255,255,255,.05);border-radius:10px;padding:10px 14px;
+    display:flex;align-items:center;gap:9px}
+  .vs-ready .dot,.vs-pname .dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;display:inline-block}
+  .vs-editor{direction:rtl}
+  .vs-preview{margin-inline-start:auto;padding:10px 18px;font-size:13px;color:#7f849c;direction:ltr}
+  .vs-profile{background:#181825;padding:28px 22px;display:flex;flex-direction:column;align-items:center;
+    text-align:center;direction:rtl}
+  [data-theme="light"] .vs-profile{background:#eef3f0}
+  .vs-avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;
+    border:3px solid rgba(61,220,132,.55);box-shadow:0 0 44px rgba(61,220,132,.30)}
+  .vs-pname{font-size:23px;font-weight:800;margin-top:16px;color:#fff;direction:ltr}
+  [data-theme="light"] .vs-pname{color:#0d241a}
+  .vs-prole{font-size:13px;color:#a6adc8;margin-top:4px;direction:ltr}
+  .vs-social{display:flex;gap:12px;margin-top:20px}
+  .vs-social a{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center}
+  .vs-social img,.vs-social svg{width:23px;height:23px}
+  .vs-key{width:100%;margin-top:26px;background:rgba(255,255,255,.04);border-radius:16px;
+    padding:18px;text-align:right}
+  .vs-key-title{font-weight:800;margin-bottom:12px;color:#cdd6f4}
+  [data-theme="light"] .vs-key-title{color:#24352c}
+  .vs-key a{display:block;color:#a6adc8;text-decoration:none;padding:8px 0;font-size:14.5px}
+  .vs-key a:hover{color:#3ddc84}
+  .vs-learning{width:100%;margin-top:16px;border:1px solid rgba(61,220,132,.35);border-radius:13px;
+    padding:13px;color:#3ddc84;font-family:Consolas,monospace;direction:ltr;text-align:left;font-size:14px}
+  @media(max-width:980px){.vs-3col{grid-template-columns:1fr}.vs-tree{display:none}
+    .vs-profile{order:3}.vs-nav{display:none}.vs-win{display:none}}
 </style>
 </head>
 <body>
@@ -569,21 +634,31 @@
     <div class="vscode">
       <div class="vs-title">
         <span class="vs-dots"><i></i><i></i><i></i></span>
-        <span class="vs-name">PAR3A — Visual Studio Code</span>
-        <span class="vs-menu">File&nbsp;&nbsp;Edit&nbsp;&nbsp;View&nbsp;&nbsp;Run</span>
+        <span class="vs-name">&lt;/&gt; About Me — Portfolio</span>
+        <nav class="vs-nav">
+          <button class="vs-navbtn active" data-pane="about">معرفی</button>
+          <button class="vs-navbtn" data-pane="projects">پروژه‌ها</button>
+          <button class="vs-navbtn" data-pane="skills">مهارت‌ها</button>
+          <button class="vs-navbtn" data-pane="wip">در حال انجام</button>
+        </nav>
+        <span class="vs-win">⛶&nbsp;&nbsp;—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</span>
       </div>
-      <div class="vs-body">
-        <aside class="vs-side">
-          <div class="vs-explorer">EXPLORER</div>
-          <div class="vs-root"><svg class="fic" viewBox="0 0 24 24" fill="#3ddc84"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg> PAR3A</div>
-          <button class="vs-folder active" data-pane="about"><svg class="fic" viewBox="0 0 24 24" fill="#3ddc84"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> درباره من</button>
-          <button class="vs-folder" data-pane="skills"><svg class="fic" viewBox="0 0 24 24" fill="#f9e2af"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> مهارت‌های من</button>
-          <button class="vs-folder" data-pane="projects"><svg class="fic" viewBox="0 0 24 24" fill="#89b4fa"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> پروژه‌های من</button>
-          <button class="vs-folder" data-pane="wip"><svg class="fic" viewBox="0 0 24 24" fill="#f38ba8"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> پروژه‌های در حال انجام</button>
-          <div class="vs-side-foot">UTF-8&nbsp;&nbsp;·&nbsp;&nbsp;Persian&nbsp;&nbsp;·&nbsp;&nbsp;Ln 1, Col 1</div>
+      <div class="vs-body vs-3col">
+        <aside class="vs-tree">
+          <div class="vs-tree-root">📁 Portfolio</div>
+          <div class="vs-tree-dir">▾ src/</div>
+          <button class="vs-file active" data-pane="about">📄 about.me.md</button>
+          <button class="vs-file" data-pane="projects">📁 projects/</button>
+          <button class="vs-file" data-pane="skills">📄 skills.md</button>
+          <button class="vs-file" data-pane="wip">📄 in-progress.md</button>
+          <div class="vs-tree-dir">▸ assets/</div>
+          <div class="vs-tree-item">🖼 photo.jpg</div>
+          <div class="vs-tree-item">🖼 logo.svg</div>
+          <div class="vs-tree-term">&gt;_ Terminal</div>
+          <div class="vs-ready"><span class="dot"></span> Ready</div>
         </aside>
         <div class="vs-editor">
-          <div class="vs-tabs"><span class="vs-tab active"><svg class="fic" viewBox="0 0 24 24" fill="#89b4fa"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1v5h5l-5-5z"/></svg> <span id="vsTab">درباره-من.md</span></span></div>
+          <div class="vs-tabs"><span class="vs-tab active"><svg class="fic" viewBox="0 0 24 24" fill="#89b4fa"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1v5h5l-5-5z"/></svg> <span id="vsTab">about.me.md</span></span><span class="vs-preview">Preview 👁</span></div>
           <div class="vs-code" id="vsCode">
             <div class="vs-pane active" data-pane="about">
               <p><span class="cm"># درباره من</span></p>
@@ -621,8 +696,25 @@
               <p><a href="https://t.me/iD_44955">ثبت سفارش در تلگرام ↗</a></p>
             </div>
           </div>
-          <div class="vs-status"><span>⎇ main</span><span>✓ 0 errors</span><span class="vs-status-end">PAR3A</span></div>
+          <div class="vs-status"><span>● Markdown</span><span class="vs-status-end">Ln 1, Col 1&nbsp;&nbsp;Spaces: 2&nbsp;&nbsp;UTF-8</span></div>
         </div>
+        <aside class="vs-profile">
+          <img class="vs-avatar" src="avatar.webp" alt="PAR3A">
+          <div class="vs-pname">PAR3A <span class="dot"></span></div>
+          <div class="vs-prole">Python &amp; Telegram Bot Developer</div>
+          <div class="vs-social">
+            <a href="https://github.com/iD-44955" aria-label="GitHub"><img src="icons/github.svg" alt=""></a>
+            <a href="https://t.me/iD_44955" aria-label="Telegram"><img src="icons/telegram.svg" alt=""></a>
+            <a href="https://parscoders.com/resume/816590/plusteam" aria-label="ParsCoders"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></a>
+          </div>
+          <div class="vs-key">
+            <div class="vs-key-title">پروژه‌های کلیدی</div>
+            <a href="https://t.me/QuizirBot">QuizirBot — بانک آزمون ←</a>
+            <a href="https://mohsenistore.ir">فروشگاه محسنی ←</a>
+            <a href="#work">بات نرخ طلا و ارز ←</a>
+          </div>
+          <div class="vs-learning">&gt; Always Learning...</div>
+        </aside>
       </div>
     </div>
   </section>
@@ -771,6 +863,18 @@
       }
     },{passive:false});
   })();
+
+  function vsShow(pane,label){
+    document.querySelectorAll('.vs-pane').forEach(function(x){x.classList.toggle('active',x.dataset.pane===pane)});
+    document.querySelectorAll('.vs-file,.vs-navbtn,.vs-folder').forEach(function(x){x.classList.toggle('active',x.dataset.pane===pane)});
+    if(label)document.getElementById('vsTab').textContent=label;
+  }
+  document.querySelectorAll('.vs-file').forEach(function(b){
+    b.addEventListener('click',function(){vsShow(b.dataset.pane,b.textContent.replace(/[^\w.\/-]/g,''))});
+  });
+  document.querySelectorAll('.vs-navbtn').forEach(function(b){
+    b.addEventListener('click',function(){vsShow(b.dataset.pane,null)});
+  });
 </script>
 </body>
 </html>
