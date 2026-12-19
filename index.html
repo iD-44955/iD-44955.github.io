@@ -441,6 +441,10 @@
 
   .portrait img.face{height:auto;aspect-ratio:1}
   .logo img{height:auto}
+
+  .fic{width:19px;height:19px;flex:none;vertical-align:-4px}
+  .vs-root{display:flex;align-items:center;gap:8px}
+  .vs-tab{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -505,15 +509,15 @@
       <div class="vs-body">
         <aside class="vs-side">
           <div class="vs-explorer">EXPLORER</div>
-          <div class="vs-root">▾ PAR3A</div>
-          <button class="vs-folder active" data-pane="about"><span class="fi">▸</span> درباره من</button>
-          <button class="vs-folder" data-pane="skills"><span class="fi">▸</span> مهارت‌های من</button>
-          <button class="vs-folder" data-pane="projects"><span class="fi">▸</span> پروژه‌های من</button>
-          <button class="vs-folder" data-pane="wip"><span class="fi">▸</span> پروژه‌های در حال انجام</button>
+          <div class="vs-root"><svg class="fic" viewBox="0 0 24 24" fill="#3ddc84"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg> PAR3A</div>
+          <button class="vs-folder active" data-pane="about"><svg class="fic" viewBox="0 0 24 24" fill="#3ddc84"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> درباره من</button>
+          <button class="vs-folder" data-pane="skills"><svg class="fic" viewBox="0 0 24 24" fill="#f9e2af"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> مهارت‌های من</button>
+          <button class="vs-folder" data-pane="projects"><svg class="fic" viewBox="0 0 24 24" fill="#89b4fa"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> پروژه‌های من</button>
+          <button class="vs-folder" data-pane="wip"><svg class="fic" viewBox="0 0 24 24" fill="#f38ba8"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z" opacity=".92"/><path d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="rgba(255,255,255,.28)"/></svg> پروژه‌های در حال انجام</button>
           <div class="vs-side-foot">UTF-8&nbsp;&nbsp;·&nbsp;&nbsp;Persian&nbsp;&nbsp;·&nbsp;&nbsp;Ln 1, Col 1</div>
         </aside>
         <div class="vs-editor">
-          <div class="vs-tabs"><span class="vs-tab active" id="vsTab">درباره-من.md</span></div>
+          <div class="vs-tabs"><span class="vs-tab active"><svg class="fic" viewBox="0 0 24 24" fill="#89b4fa"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1v5h5l-5-5z"/></svg> <span id="vsTab">درباره-من.md</span></span></div>
           <div class="vs-code" id="vsCode">
             <div class="vs-pane active" data-pane="about">
               <p><span class="cm"># درباره من</span></p>
