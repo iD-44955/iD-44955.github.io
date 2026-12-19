@@ -445,6 +445,29 @@
   .fic{width:19px;height:19px;flex:none;vertical-align:-4px}
   .vs-root{display:flex;align-items:center;gap:8px}
   .vs-tab{display:flex;align-items:center;gap:8px}
+
+  /* scrollable projects with blur fade edges */
+  .proj-scroll-wrap{position:relative;max-width:1180px;margin:36px auto 0}
+  .proj-scroll{max-height:760px;overflow-y:auto;overscroll-behavior:contain;padding:26px 6px;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 calc(100% - 130px),transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 calc(100% - 130px),transparent 100%)}
+  .proj-scroll::-webkit-scrollbar{display:none}
+  .proj-fade{position:absolute;left:0;right:0;height:130px;pointer-events:none;z-index:3;
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+  .proj-fade.top{top:0;background:linear-gradient(180deg,rgba(4,20,14,.55),transparent);
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+  .proj-fade.bottom{bottom:0;background:linear-gradient(0deg,rgba(4,20,14,.55),transparent);
+    -webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+  [data-theme="light"] .proj-fade.top{background:linear-gradient(180deg,rgba(240,248,243,.65),transparent)}
+  [data-theme="light"] .proj-fade.bottom{background:linear-gradient(0deg,rgba(240,248,243,.65),transparent)}
+  .proj-hint{text-align:center;margin-top:14px;font-size:13px;opacity:.65}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:96px;padding:6px 4px}
+  .bars .bar{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#4ade80,rgba(74,222,128,.25))}
+  .face-ring{width:84px;height:84px;margin:2px auto;border-radius:50%;
+    border:3px dashed rgba(74,222,128,.85);background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.35) 0 16%,transparent 17%),
+    radial-gradient(ellipse 46% 30% at 50% 88%,rgba(255,255,255,.30),transparent 70%)}
+  @media(max-width:760px){.proj-scroll{max-height:640px}}
 </style>
 </head>
 <body>
@@ -594,51 +617,63 @@
 
   <section id="work">
     <h2>دوس داشتی بهتر منو بشناسی ، پروژه هامو ببین :</h2>
-    <p class="sec-sub"></p>
-    <div class="projects">
-
-      <article class="proj glass">
+    <div class="proj-scroll-wrap">
+      <div class="proj-scroll" id="projScroll">
+        <div class="projects"><article class="proj glass">
         <div class="shot" style="background:linear-gradient(140deg,#0e7a45,#063d24)">
           <span class="no">01</span><span class="live">● زنده</span>
           <div class="mock glass"><div class="line w60"></div><div class="line w80"></div><div class="grid4"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div></div>
         </div>
-        <div class="body">
-          <h3>QuizirBot — بانک آزمون آنلاین</h3>
-          <p>بانک آزمون آنلاین با مینی‌اپ تلگرام.</p>
+        <div class="body"><h3>QuizirBot — بانک آزمون آنلاین</h3><p>بانک آزمون آنلاین با مینی‌اپ تلگرام.</p>
           <div class="foot"><span class="stack mono">Python · Mini App</span><a class="open" href="https://t.me/QuizirBot">باز کردن بات ←</a></div>
-        </div>
-      </article>
-
-      <article class="proj glass">
+        </div></article><article class="proj glass">
         <div class="shot" style="background:linear-gradient(140deg,#12805c,#0a4a38)">
           <span class="no">02</span><span class="live">● زنده</span>
           <div class="mock glass"><div class="line w40"></div><div class="line w80"></div><div class="line w60"></div><span class="pill"></span></div>
         </div>
-        <div class="body">
-          <h3>فروشگاه محسنی</h3>
-          <p>فروشگاه ادویه عمده با صفحه محصول جدید.</p>
+        <div class="body"><h3>فروشگاه محسنی</h3><p>فروشگاه ادویه عمده با صفحه محصول جدید.</p>
           <div class="foot"><span class="stack mono">WordPress · WooCommerce</span><a class="open" href="https://mohsenistore.ir">دیدن سایت ←</a></div>
-        </div>
-      </article>
-
-      <article class="proj glass">
+        </div></article><article class="proj glass">
         <div class="shot" style="background:linear-gradient(140deg,#0b5e46,#04231a)">
           <span class="no">03</span>
-          <div class="mock glass">
-            <svg viewBox="0 0 300 96" preserveAspectRatio="none"><polyline points="0,78 40,66 80,72 120,48 160,56 200,32 240,40 300,14" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/><polyline points="0,88 40,82 80,84 120,70 160,74 200,58 240,62 300,44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/></svg>
-          </div>
+          <div class="mock glass"><svg viewBox="0 0 300 96" preserveAspectRatio="none"><polyline points="0,78 40,66 80,72 120,48 160,56 200,32 240,40 300,14" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/></svg></div>
         </div>
-        <div class="body">
-          <h3>بات نرخ طلا و ارز</h3>
-          <p>قیمت لحظه‌ای طلا و ارز در تلگرام.</p>
+        <div class="body"><h3>بات نرخ طلا و ارز</h3><p>قیمت لحظه‌ای طلا و ارز در تلگرام.</p>
           <div class="foot"><span class="stack mono">Python · Cloudflare</span><a class="open" href="https://t.me/iD_44955">جزئیات ←</a></div>
+        </div></article><article class="proj glass">
+        <div class="shot" style="background:linear-gradient(140deg,#0d6e4f,#052e22)">
+          <span class="no">04</span>
+          <div class="mock glass"><div class="bars"><span class="bar" style="height:35%"></span><span class="bar" style="height:55%"></span><span class="bar" style="height:42%"></span><span class="bar" style="height:70%"></span><span class="bar" style="height:58%"></span><span class="bar" style="height:86%"></span><span class="bar" style="height:64%"></span><span class="bar" style="height:95%"></span></div></div>
         </div>
-      </article>
-
-
-
-
+        <div class="body"><h3>مدل پیش‌بینی EDSS</h3><p>پیش‌بینی نمره EDSS با یادگیری ماشین.</p>
+          <div class="foot"><span class="stack mono">Python · Machine Learning</span><a class="open" href="https://t.me/iD_44955">جزئیات ←</a></div>
+        </div></article><article class="proj glass">
+        <div class="shot" style="background:linear-gradient(140deg,#0a5c40,#03241a)">
+          <span class="no">05</span>
+          <div class="mock glass"><div class="face-ring"></div><div class="line w40" style="margin:14px auto 0"></div></div>
+        </div>
+        <div class="body"><h3>FaceAuth — ورود با چهره</h3><p>برنامه ویندوزی ورود با تشخیص چهره.</p>
+          <div class="foot"><span class="stack mono">Python · OpenCV</span><a class="open" href="https://t.me/iD_44955">جزئیات ←</a></div>
+        </div></article><article class="proj glass">
+        <div class="shot" style="background:linear-gradient(140deg,#10704d,#06382a)">
+          <span class="no">06</span>
+          <div class="mock glass"><div class="grid4"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><div class="line w80" style="margin-top:14px"></div></div>
+        </div>
+        <div class="body"><h3>پنل معاملاتی MT4</h3><p>اکسپرت و اندیکاتور استوکاستیک و چنگال.</p>
+          <div class="foot"><span class="stack mono">MQL4 · MetaTrader</span><a class="open" href="https://t.me/iD_44955">جزئیات ←</a></div>
+        </div></article><article class="proj glass">
+        <div class="shot" style="background:linear-gradient(140deg,#0b6647,#042e20)">
+          <span class="no">07</span>
+          <div class="mock glass"><div class="line w80"></div><div class="line w60"></div><span class="pill" style="width:46%"></span></div>
+        </div>
+        <div class="body"><h3>فعال‌سازی هاست دانلود</h3><p>سیستم فعال‌سازی و مدیریت دانلود.</p>
+          <div class="foot"><span class="stack mono">Python · Automation</span><a class="open" href="https://t.me/iD_44955">جزئیات ←</a></div>
+        </div></article></div>
+      </div>
+      <div class="proj-fade top"></div>
+      <div class="proj-fade bottom"></div>
     </div>
+    <div class="proj-hint">اسکرول کن ↓</div>
   </section>
 
   <div class="contact glass" id="contact">
