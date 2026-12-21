@@ -11,8 +11,18 @@
     var q=new URLSearchParams(location.search).get('theme');
     var t=q||localStorage.getItem('par3a-theme')||'dark';
     document.documentElement.dataset.theme=t;
+    function detectLang(){
+      var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fa'];
+      for(var i=0;i<langs.length;i++){
+        var l=String(langs[i]).toLowerCase();
+        if(l.indexOf('ckb')===0||l.indexOf('ku')===0||l.indexOf('sdh')===0) return 'ckb';
+        if(l.indexOf('fa')===0) return 'fa';
+        if(l.indexOf('en')===0) return 'en';
+      }
+      return 'en';
+    }
     var lq=new URLSearchParams(location.search).get('lang');
-    var lg=(lq==='en'||lq==='ckb'||lq==='fa')?lq:(localStorage.getItem('par3a-lang')||'fa');
+    var lg=(lq==='en'||lq==='ckb'||lq==='fa')?lq:(localStorage.getItem('par3a-lang')||detectLang());
     document.documentElement.lang=lg;
     document.documentElement.dir=(lg==='en')?'ltr':'rtl';
   })();
@@ -1076,7 +1086,7 @@
   });
   var q=new URLSearchParams(location.search).get('lang');
   var saved=null;try{saved=localStorage.getItem('par3a-lang');}catch(e){}
-  apply((q==='en'||q==='ckb'||q==='fa')?q:(saved||'fa'));
+  apply((q==='en'||q==='ckb'||q==='fa')?q:(saved||document.documentElement.lang||'fa'));
 })();
 </script>
 </body>
