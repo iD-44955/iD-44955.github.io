@@ -11,6 +11,10 @@
     var q=new URLSearchParams(location.search).get('theme');
     var t=q||localStorage.getItem('par3a-theme')||'dark';
     document.documentElement.dataset.theme=t;
+    var lq=new URLSearchParams(location.search).get('lang');
+    var lg=(lq==='en'||lq==='ckb'||lq==='fa')?lq:(localStorage.getItem('par3a-lang')||'fa');
+    document.documentElement.lang=lg;
+    document.documentElement.dir=(lg==='en')?'ltr':'rtl';
   })();
 
   document.querySelectorAll('.vs-folder').forEach(function(b){
@@ -605,10 +609,38 @@
   .vs-tabs{background:rgba(255,255,255,.03)}
   [data-theme="light"] .vscode{background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.25) 45%,rgba(61,220,132,.10));
     border-color:rgba(255,255,255,.7)}
+
+  /* language switcher */
+  .lang-switch{position:fixed;top:18px;left:18px;z-index:90;display:flex;gap:2px;padding:5px;
+    border-radius:999px;background:var(--glass);backdrop-filter:blur(20px) saturate(170%);
+    -webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--rim2);
+    box-shadow:inset 0 1px 0 var(--rim),var(--shadow);direction:ltr}
+  .lang-switch button{border:0;background:transparent;color:var(--dim);font-family:inherit;
+    font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+  .lang-switch button:hover{color:var(--ink)}
+  .lang-switch button.active{background:var(--green);color:#fff}
+  /* English LTR mirrors */
+  html[dir="ltr"] .marquee-wrap{right:auto;left:50%;transform:translateX(-50%)}
+  html[dir="ltr"] .portrait img.face{left:auto;right:2%}
+  html[dir="ltr"] .code-card{right:auto;left:-6%}
+  @media(max-width:900px){html[dir="ltr"] .code-card{left:0}}
+  html[dir="ltr"] .vscode{text-align:left}
+  html[dir="ltr"] .vs-editor{direction:ltr}
+  html[dir="ltr"] .vs-profile{direction:ltr}
+  html[dir="ltr"] .vs-key{text-align:left}
+  html[dir="ltr"] .vs-pane p{padding:5px 0 5px 44px}
+  html[dir="ltr"] .vs-pane p::before{right:auto;left:0;text-align:right}
+  html[dir="ltr"] .proj .shot .no{right:auto;left:20px}
+  html[dir="ltr"] .proj .shot .live{left:auto;right:18px}
 </style>
 </head>
 <body>
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="stars"></div><div class="grid"></div></div>
+<div class="lang-switch" data-no-i18n role="group" aria-label="Language">
+  <button type="button" data-lang="fa">فارسی</button>
+  <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="ckb">کوردی</button>
+</div>
 <div class="wrap">
 
 
@@ -897,6 +929,155 @@
   document.querySelectorAll('.vs-navbtn').forEach(function(b){
     b.addEventListener('click',function(){vsShow(b.dataset.pane,null)});
   });
+</script>
+<script>
+(function(){
+  var DICT={
+  en:{
+    "درود، من":"Hi, I'm","پارسا":"Parsa","هستم":"",
+    "دیدن نمونه‌کارها ↗":"View my work ↗","گیت‌هاب من":"My GitHub",
+    "هر آنچه بر دل کلیدای کیبوردم نشنید ، میتواند آغاز زندگی ی پروژه باشه . . .":"Whatever settles on the keys of my keyboard can be the beginning of a project's life . . .",
+    "معرفی":"About","پروژه‌ها":"Projects","مهارت‌ها":"Skills","در حال انجام":"In progress",
+    "# درباره من":"# About me","من":"I'm","هستم؛ برنامه‌نویس فریلنس.":"\u0001, a freelance developer.",
+    "ربات تلگرام، فروشگاه وردپرسی و اتوماسیون با پایتون می‌سازم.":"I build Telegram bots, WordPress stores, and automation with Python.",
+    "قیمت و مهلت قبل از شروع مشخص است؛ اول نسخه‌ای می‌بینی که واقعاً کار می‌کند.":"Price and deadline are clear before we start; first you see a version that actually works.",
+    "// ارتباط":"// Contact","تلگرام:":"Telegram:","گیت‌هاب:":"GitHub:",
+    "# مهارت‌های من":"# My skills",
+    "ربات و مینی‌اپ:":"Bots & mini apps:","Telegram Bot API، پرداخت، پنل مدیریت":"Telegram Bot API, payments, admin panel",
+    "فروشگاه:":"Stores:","WordPress، WooCommerce، PHP":"WordPress, WooCommerce, PHP",
+    "اتوماسیون:":"Automation:","Python، اسکرپینگ، Selenium، گزارش خودکار":"Python, scraping, Selenium, automated reports",
+    "وب:":"Web:","JavaScript، HTML، CSS، FastAPI":"JavaScript, HTML, CSS, FastAPI",
+    "داده:":"Data:","MySQL، PostgreSQL، SQLite، Pandas، NumPy":"MySQL, PostgreSQL, SQLite, Pandas, NumPy",
+    "ابزار:":"Tools:","Linux، Docker، Git، MetaTrader 5، OpenCV":"Linux, Docker, Git, MetaTrader 5, OpenCV",
+    "# پروژه‌های من":"# My projects",
+    "— بانک آزمون آنلاین با مینی‌اپ تلگرام":"— online exam bank with a Telegram mini app",
+    "فروشگاه محسنی":"Mohseni Store","— فروشگاه ووکامرسی":"— WooCommerce store",
+    "بات نرخ طلا و ارز":"Gold & Currency Rate Bot","— قیمت لحظه‌ای در تلگرام":"— live prices on Telegram",
+    "— ورود با چهره، برنامه ویندوزی":"— face login, Windows app",
+    "پنل معاملاتی MT4":"MT4 Trading Panel","— اکسپرت و اندیکاتور":"— expert advisors and indicators",
+    "# پروژه‌های در حال انجام":"# In progress",
+    "— توسعه بانک سؤال و مینی‌اپ":"— growing the question bank and mini app",
+    "همین سایت":"This website","— نمونه‌کارهای بیشتر به‌زودی":"— more work samples coming soon",
+    "// پروژه‌ای داری؟":"// Have a project in mind?","ثبت سفارش در تلگرام ↗":"Order on Telegram ↗",
+    "پروژه‌های کلیدی":"Key projects",
+    "QuizirBot — بانک آزمون ←":"QuizirBot — Exam Bank →",
+    "فروشگاه محسنی ←":"Mohseni Store →","بات نرخ طلا و ارز ←":"Gold & Currency Rate Bot →",
+    "زندگی :":"Life:",
+    "دوس داشتی بهتر منو بشناسی ، پروژه هامو ببین :":"Want to know me better? Take a look at my projects:",
+    "● زنده":"● Live",
+    "QuizirBot — بانک آزمون آنلاین":"QuizirBot — Online Exam Bank",
+    "بانک آزمون آنلاین با مینی‌اپ تلگرام.":"An online exam bank with a Telegram mini app.",
+    "باز کردن بات ←":"Open the bot →",
+    "فروشگاه ادویه عمده با صفحه محصول جدید.":"Wholesale spice store with a new product page.",
+    "دیدن سایت ←":"Visit the site →",
+    "قیمت لحظه‌ای طلا و ارز در تلگرام.":"Live gold and currency prices on Telegram.",
+    "جزئیات ←":"Details →",
+    "مدل پیش‌بینی EDSS":"EDSS Prediction Model",
+    "پیش‌بینی نمره EDSS با یادگیری ماشین.":"Predicting EDSS scores with machine learning.",
+    "FaceAuth — ورود با چهره":"FaceAuth — Face Login",
+    "برنامه ویندوزی ورود با تشخیص چهره.":"A Windows login app with face recognition.",
+    "اکسپرت و اندیکاتور استوکاستیک و چنگال.":"Stochastic and pitchfork expert advisors and indicators.",
+    "فعال‌سازی هاست دانلود":"Download Host Activation",
+    "سیستم فعال‌سازی و مدیریت دانلود.":"A download activation and management system.",
+    "RentCar — سامانه اجاره خودرو":"RentCar — Car Rental System",
+    "اجاره خودرو سه‌نقشه، دوزبانه فارسی و انگلیسی.":"Three-role car rental, bilingual in Persian and English.",
+    "دموی زنده ←":"Live demo →",
+    "تلگرام":"Telegram","گیت‌هاب":"GitHub","پارس‌کدرز":"ParsCoders"
+  },
+  ckb:{
+    "درود، من":"سڵاو، من","هستم":"\u0001م",
+    "دیدن نمونه‌کارها ↗":"کارەکانم ببینە ↗","گیت‌هاب من":"گیت‌هابەکەم",
+    "هر آنچه بر دل کلیدای کیبوردم نشنید ، میتواند آغاز زندگی ی پروژه باشه . . .":"هەرچی لەسەر کلیلی کیبۆردەکەم دابنیشێت، دەتوانێت سەرەتای ژیانی پڕۆژەیەک بێت . . .",
+    "معرفی":"ناساندن","پروژه‌ها":"پڕۆژەکان","مهارت‌ها":"لێهاتووییەکان","در حال انجام":"کارە بەردەوامەکان",
+    "# درباره من":"# دەربارەی من","هستم؛ برنامه‌نویس فریلنس.":"\u0001م، گەشەپێدەرێکی سەربەخۆم.",
+    "ربات تلگرام، فروشگاه وردپرسی و اتوماسیون با پایتون می‌سازم.":"بۆتی تێلێگرام، فرۆشگای وۆردپرێس و ئۆتۆمەیشن بە پایتۆن دروست دەکەم.",
+    "قیمت و مهلت قبل از شروع مشخص است؛ اول نسخه‌ای می‌بینی که واقعاً کار می‌کند.":"نرخ و کاتەکە پێش دەستپێکردن ڕوونە؛ سەرەتا وەشانێک دەبینیت کە بەڕاستی کار دەکات.",
+    "// ارتباط":"// پەیوەندی","تلگرام:":"تێلێگرام:","گیت‌هاب:":"گیت‌هاب:",
+    "# مهارت‌های من":"# لێهاتووییەکانم",
+    "ربات و مینی‌اپ:":"بۆت و مینی‌ئەپ:","Telegram Bot API، پرداخت، پنل مدیریت":"Telegram Bot API، پارەدان، پانێڵی بەڕێوەبردن",
+    "فروشگاه:":"فرۆشگا:",
+    "اتوماسیون:":"ئۆتۆمەیشن:","Python، اسکرپینگ، Selenium، گزارش خودکار":"Python، سکڕەپینگ، Selenium، ڕاپۆرتی خۆکار",
+    "وب:":"وێب:","داده:":"داتا:","ابزار:":"ئامراز:",
+    "# پروژه‌های من":"# پڕۆژەکانم",
+    "— بانک آزمون آنلاین با مینی‌اپ تلگرام":"— بانکی تاقیکردنەوەی ئۆنلاین بە مینی‌ئەپی تێلێگرام",
+    "فروشگاه محسنی":"فرۆشگای موحسێنی","— فروشگاه ووکامرسی":"— فرۆشگای ووکامێرس",
+    "بات نرخ طلا و ارز":"بۆتی نرخی زێڕ و دراو","— قیمت لحظه‌ای در تلگرام":"— نرخی زیندوو لە تێلێگرام",
+    "— ورود با چهره، برنامه ویندوزی":"— چوونەژوورەوە بە ڕووخسار، ئەپی ویندۆز",
+    "پنل معاملاتی MT4":"پانێڵی بازرگانی MT4","— اکسپرت و اندیکاتور":"— ئێکسپێرت و ئیندیکەیتەر",
+    "# پروژه‌های در حال انجام":"# کارە بەردەوامەکان",
+    "— توسعه بانک سؤال و مینی‌اپ":"— گەشەپێدانی بانکی پرسیار و مینی‌ئەپ",
+    "همین سایت":"ئەم وێبسایتە","— نمونه‌کارهای بیشتر به‌زودی":"— نموونەی کاری زیاتر بەم زوانە",
+    "// پروژه‌ای داری؟":"// پڕۆژەیەکت هەیە؟","ثبت سفارش در تلگرام ↗":"لە تێلێگرام داواکاری بکە ↗",
+    "Python & Telegram Bot Developer":"گەشەپێدەری پایتۆن و بۆتی تێلێگرام",
+    "پروژه‌های کلیدی":"پڕۆژە سەرەکییەکان",
+    "QuizirBot — بانک آزمون ←":"QuizirBot — بانکی تاقیکردنەوە ←",
+    "فروشگاه محسنی ←":"فرۆشگای موحسێنی ←","بات نرخ طلا و ارز ←":"بۆتی نرخی زێڕ و دراو ←",
+    "زندگی :":"ژیان :",
+    "دوس داشتی بهتر منو بشناسی ، پروژه هامو ببین :":"دەتەوێت باشتر بم ناسیت؟ سەیری پڕۆژەکانم بکە:",
+    "● زنده":"● زیندووە",
+    "QuizirBot — بانک آزمون آنلاین":"QuizirBot — بانکی تاقیکردنەوەی ئۆنلاین",
+    "بانک آزمون آنلاین با مینی‌اپ تلگرام.":"بانکی تاقیکردنەوەی ئۆنلاین بە مینی‌ئەپی تێلێگرام.",
+    "باز کردن بات ←":"بۆتەکە بکەرەوە ←",
+    "فروشگاه ادویه عمده با صفحه محصول جدید.":"فرۆشگای بەهارات بەکۆمەڵ بە پەڕەیەکی نوێی بەرهەم.",
+    "دیدن سایت ←":"سەیری سایتەکە بکە ←",
+    "قیمت لحظه‌ای طلا و ارز در تلگرام.":"نرخی زیندووی زێڕ و دراو لە تێلێگرام.",
+    "جزئیات ←":"وردەکاری ←",
+    "مدل پیش‌بینی EDSS":"مۆدێلی پێشبینیکردنی EDSS",
+    "پیش‌بینی نمره EDSS با یادگیری ماشین.":"پێشبینیکردنی نمرەی EDSS بە فێربوونی ئامێر.",
+    "FaceAuth — ورود با چهره":"FaceAuth — چوونەژوورەوە بە ڕووخسار",
+    "برنامه ویندوزی ورود با تشخیص چهره.":"ئەپێکی ویندۆز بۆ چوونەژوورەوە بە ناسینەوەی ڕووخسار.",
+    "اکسپرت و اندیکاتور استوکاستیک و چنگال.":"ئێکسپێرت و ئیندیکەیتەری ستۆکاستیک و چەنگاڵ.",
+    "فعال‌سازی هاست دانلود":"چالاککردنی هۆستی داگرتن",
+    "سیستم فعال‌سازی و مدیریت دانلود.":"سیستەمێک بۆ چالاککردن و بەڕێوەبردنی داگرتن.",
+    "RentCar — سامانه اجاره خودرو":"RentCar — سیستەمی بەکرێدانی ئۆتۆمبێل",
+    "اجاره خودرو سه‌نقشه، دوزبانه فارسی و انگلیسی.":"بەکرێدانی ئۆتۆمبێل بە سێ ڕۆڵ، دوو زمانە بە فارسی و ئینگلیزی.",
+    "دموی زنده ←":"دیمۆی زیندوو ←",
+    "تلگرام":"تێلێگرام","گیت‌هاب":"گیت‌هاب","پارس‌کدرز":"پارس‌کۆدەرز"
+  }};
+  var META={
+    fa:{title:"PAR3A — ربات تلگرام، وردپرس، اتوماسیون",
+        desc:"نمونه‌کارهای PAR3A: ربات و مینی‌اپ تلگرام، فروشگاه وردپرسی، اسکرپینگ و اتوماسیون با پایتون."},
+    en:{title:"PAR3A — Telegram Bots, WordPress, Automation",
+        desc:"PAR3A portfolio: Telegram bots and mini apps, WordPress stores, scraping and automation with Python."},
+    ckb:{title:"PAR3A — بۆتی تێلێگرام، وۆردپرێس، ئۆتۆمەیشن",
+        desc:"کارەکانی PAR3A: بۆت و مینی‌ئەپی تێلێگرام، فرۆشگای وۆردپرێس، سکڕەپینگ و ئۆتۆمەیشن بە پایتۆن."}
+  };
+  var nodes=[];
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      var p=n.parentElement;
+      if(!p||p.closest('script,style,[data-no-i18n]'))return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }});
+  var n;while(n=walker.nextNode())nodes.push({node:n,orig:n.nodeValue});
+  function apply(lang){
+    if(lang!=='en'&&lang!=='ckb')lang='fa';
+    var dict=DICT[lang]||{};
+    nodes.forEach(function(it){
+      var key=it.orig.trim();
+      if(Object.prototype.hasOwnProperty.call(dict,key)){
+        var lead=it.orig.match(/^\s*/)[0],trail=it.orig.match(/\s*$/)[0],val=dict[key];
+        if(val.charAt(0)==='\u0001'){val=val.slice(1);lead='';}
+        it.node.nodeValue=lead+val+trail;
+      }else it.node.nodeValue=it.orig;
+    });
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='en')?'ltr':'rtl';
+    document.title=META[lang].title;
+    var m=document.querySelector('meta[name="description"]');
+    if(m)m.setAttribute('content',META[lang].desc);
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      b.classList.toggle('active',b.dataset.lang===lang);
+    });
+    try{localStorage.setItem('par3a-lang',lang);}catch(e){}
+  }
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.addEventListener('click',function(){apply(b.dataset.lang);});
+  });
+  var q=new URLSearchParams(location.search).get('lang');
+  var saved=null;try{saved=localStorage.getItem('par3a-lang');}catch(e){}
+  apply((q==='en'||q==='ckb'||q==='fa')?q:(saved||'fa'));
+})();
 </script>
 </body>
 </html>
