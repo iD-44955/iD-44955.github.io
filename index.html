@@ -39,7 +39,7 @@
 
   (function(){
     var box=document.getElementById('projScroll');
-    if(!box) return;
+    if(!box||window.matchMedia('(max-width:768px)').matches) return;
     box.addEventListener('wheel',function(e){
       var max=box.scrollHeight-box.clientHeight;
       var goingDown=e.deltaY>0, goingUp=e.deltaY<0;
@@ -711,9 +711,29 @@
     .skill-box img,.tech-box img{filter:none}
     .proj,.skill-box,.tech-box,.btn{transition:none}
     .proj:hover,.skill-box:hover,.tech-box:hover,.btn:hover{transform:none}
-    section{content-visibility:auto;contain-intrinsic-size:auto 700px}
     html[dir="ltr"] .portrait img.face{left:50%;right:auto;transform:translateX(-50%)}
     html[dir="ltr"] .halo{left:50%;right:auto;transform:translateX(-50%)}
+    /* ---- skills-section scroll jank fix (2026-12-23) ---- */
+    html{scroll-behavior:auto}
+    section{scroll-margin-top:88px}
+    /* no big soft shadows repainting on every tile while scrolling */
+    .glass,.skill-box,.tech-box,.proj,.vscode{box-shadow:none}
+    .skill-box,.tech-box{background:rgba(12,20,17,.94)}
+    [data-theme="light"] .skill-box,[data-theme="light"] .tech-box{background:rgba(255,255,255,.94)}
+    .skill-box{padding:13px 2px}
+    .skill-box img{width:32px;height:32px}
+    /* solid switcher: no blur, text behind never clashes */
+    .lang-switch{background:rgba(8,16,13,.97);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+    [data-theme="light"] .lang-switch{background:rgba(255,255,255,.97)}
+    .lang-switch button{transition:none}
+    /* fixed background: fewer, cheaper layers (Firefox Android repaints fixed+mask) */
+    .bg{background:radial-gradient(700px 500px at 85% -5%,var(--glow1),transparent 62%),var(--bg);transition:none}
+    .bg .b1,.bg .stars{display:none}
+    .bg .grid{-webkit-mask-image:none;mask-image:none;opacity:.5}
+    /* marquee: no edge mask repaint; paused offscreen by IO script */
+    .marquee{-webkit-mask-image:none;mask-image:none}
+    .marquee .track{will-change:auto}
+    .marquee.paused .track{animation-play-state:paused}
   }
 </style>
 </head>
@@ -754,7 +774,7 @@
     </div>
   </div>
 
-  <div class="marquee-wrap"><div class="marquee"><div class="track"><span class="tech-box glass"><img src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img src="icons/php.svg" alt="PHP"><small>PHP</small></span><span class="tech-box glass"><img src="icons/html5.svg" alt="HTML5"><small>HTML5</small></span><span class="tech-box glass"><img src="icons/css3.svg" alt="CSS3"><small>CSS3</small></span><span class="tech-box glass"><img src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img src="icons/postgresql.svg" alt="PostgreSQL"><small>PostgreSQL</small></span><span class="tech-box glass"><img src="icons/sqlite.svg" alt="SQLite"><small>SQLite</small></span><span class="tech-box glass"><img src="icons/fastapi.svg" alt="FastAPI"><small>FastAPI</small></span><span class="tech-box glass"><img src="icons/selenium.svg" alt="Selenium"><small>Selenium</small></span><span class="tech-box glass"><img src="icons/opencv.svg" alt="OpenCV"><small>OpenCV</small></span><span class="tech-box glass"><img src="icons/numpy.svg" alt="NumPy"><small>NumPy</small></span><span class="tech-box glass"><img src="icons/pandas.svg" alt="Pandas"><small>Pandas</small></span><span class="tech-box glass"><img src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img src="icons/github.svg" alt="GitHub"><small>GitHub</small></span><span class="tech-box glass"><img src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><img src="icons/docker.svg" alt="Docker"><small>Docker</small></span><span class="tech-box glass"><img src="icons/vscode.svg" alt="VS Code"><small>VS Code</small></span><span class="tech-box glass"><img src="icons/instagram.svg" alt="Instagram"><small>Instagram</small></span><span class="tech-box glass"><img src="icons/cloudflare.svg" alt="Cloudflare"><small>Cloudflare</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span><span class="tech-box glass"><img src="icons/kotlin.svg" alt="Kotlin"><small>Kotlin</small></span><span class="tech-box glass"><img src="icons/jetpackcompose.svg" alt="Compose"><small>Compose</small></span><span class="tech-box glass"><img src="icons/materialdesign.svg" alt="Material 3"><small>Material 3</small></span><span class="tech-box glass"><img src="icons/android.svg" alt="Room"><small>Room</small></span><span class="tech-box glass"><img src="icons/gradle.svg" alt="Gradle"><small>Gradle</small></span><span class="tech-box glass"><img src="icons/githubactions.svg" alt="Actions"><small>Actions</small></span><span class="tech-box glass"><img src="icons/junit5.svg" alt="JUnit"><small>JUnit</small></span><span class="tech-box glass"><b class="mt" style="color:#3ddc84">AI</b><small>AI</small></span><span class="tech-box glass"><b class="mt" style="color:#7dd3fc;font-size:19px">Agent</b><small>Agent</small></span><span class="tech-box glass"><img src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img src="icons/php.svg" alt="PHP"><small>PHP</small></span><span class="tech-box glass"><img src="icons/html5.svg" alt="HTML5"><small>HTML5</small></span><span class="tech-box glass"><img src="icons/css3.svg" alt="CSS3"><small>CSS3</small></span><span class="tech-box glass"><img src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img src="icons/postgresql.svg" alt="PostgreSQL"><small>PostgreSQL</small></span><span class="tech-box glass"><img src="icons/sqlite.svg" alt="SQLite"><small>SQLite</small></span><span class="tech-box glass"><img src="icons/fastapi.svg" alt="FastAPI"><small>FastAPI</small></span><span class="tech-box glass"><img src="icons/selenium.svg" alt="Selenium"><small>Selenium</small></span><span class="tech-box glass"><img src="icons/opencv.svg" alt="OpenCV"><small>OpenCV</small></span><span class="tech-box glass"><img src="icons/numpy.svg" alt="NumPy"><small>NumPy</small></span><span class="tech-box glass"><img src="icons/pandas.svg" alt="Pandas"><small>Pandas</small></span><span class="tech-box glass"><img src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img src="icons/github.svg" alt="GitHub"><small>GitHub</small></span><span class="tech-box glass"><img src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><img src="icons/docker.svg" alt="Docker"><small>Docker</small></span><span class="tech-box glass"><img src="icons/vscode.svg" alt="VS Code"><small>VS Code</small></span><span class="tech-box glass"><img src="icons/instagram.svg" alt="Instagram"><small>Instagram</small></span><span class="tech-box glass"><img src="icons/cloudflare.svg" alt="Cloudflare"><small>Cloudflare</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span><span class="tech-box glass"><img src="icons/kotlin.svg" alt="Kotlin"><small>Kotlin</small></span><span class="tech-box glass"><img src="icons/jetpackcompose.svg" alt="Compose"><small>Compose</small></span><span class="tech-box glass"><img src="icons/materialdesign.svg" alt="Material 3"><small>Material 3</small></span><span class="tech-box glass"><img src="icons/android.svg" alt="Room"><small>Room</small></span><span class="tech-box glass"><img src="icons/gradle.svg" alt="Gradle"><small>Gradle</small></span><span class="tech-box glass"><img src="icons/githubactions.svg" alt="Actions"><small>Actions</small></span><span class="tech-box glass"><img src="icons/junit5.svg" alt="JUnit"><small>JUnit</small></span><span class="tech-box glass"><b class="mt" style="color:#3ddc84">AI</b><small>AI</small></span><span class="tech-box glass"><b class="mt" style="color:#7dd3fc;font-size:19px">Agent</b><small>Agent</small></span></div></div></div>
+  <div class="marquee-wrap"><div class="marquee"><div class="track"><span class="tech-box glass"><img decoding="async" src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img decoding="async" src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img decoding="async" src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img decoding="async" src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img decoding="async" src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img decoding="async" src="icons/php.svg" alt="PHP"><small>PHP</small></span><span class="tech-box glass"><img decoding="async" src="icons/html5.svg" alt="HTML5"><small>HTML5</small></span><span class="tech-box glass"><img decoding="async" src="icons/css3.svg" alt="CSS3"><small>CSS3</small></span><span class="tech-box glass"><img decoding="async" src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img decoding="async" src="icons/postgresql.svg" alt="PostgreSQL"><small>PostgreSQL</small></span><span class="tech-box glass"><img decoding="async" src="icons/sqlite.svg" alt="SQLite"><small>SQLite</small></span><span class="tech-box glass"><img decoding="async" src="icons/fastapi.svg" alt="FastAPI"><small>FastAPI</small></span><span class="tech-box glass"><img decoding="async" src="icons/selenium.svg" alt="Selenium"><small>Selenium</small></span><span class="tech-box glass"><img decoding="async" src="icons/opencv.svg" alt="OpenCV"><small>OpenCV</small></span><span class="tech-box glass"><img decoding="async" src="icons/numpy.svg" alt="NumPy"><small>NumPy</small></span><span class="tech-box glass"><img decoding="async" src="icons/pandas.svg" alt="Pandas"><small>Pandas</small></span><span class="tech-box glass"><img decoding="async" src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img decoding="async" src="icons/github.svg" alt="GitHub"><small>GitHub</small></span><span class="tech-box glass"><img decoding="async" src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><img decoding="async" src="icons/docker.svg" alt="Docker"><small>Docker</small></span><span class="tech-box glass"><img decoding="async" src="icons/vscode.svg" alt="VS Code"><small>VS Code</small></span><span class="tech-box glass"><img decoding="async" src="icons/instagram.svg" alt="Instagram"><small>Instagram</small></span><span class="tech-box glass"><img decoding="async" src="icons/cloudflare.svg" alt="Cloudflare"><small>Cloudflare</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span><span class="tech-box glass"><img decoding="async" src="icons/kotlin.svg" alt="Kotlin"><small>Kotlin</small></span><span class="tech-box glass"><img decoding="async" src="icons/jetpackcompose.svg" alt="Compose"><small>Compose</small></span><span class="tech-box glass"><img decoding="async" src="icons/materialdesign.svg" alt="Material 3"><small>Material 3</small></span><span class="tech-box glass"><img decoding="async" src="icons/android.svg" alt="Room"><small>Room</small></span><span class="tech-box glass"><img decoding="async" src="icons/gradle.svg" alt="Gradle"><small>Gradle</small></span><span class="tech-box glass"><img decoding="async" src="icons/githubactions.svg" alt="Actions"><small>Actions</small></span><span class="tech-box glass"><img decoding="async" src="icons/junit5.svg" alt="JUnit"><small>JUnit</small></span><span class="tech-box glass"><b class="mt" style="color:#3ddc84">AI</b><small>AI</small></span><span class="tech-box glass"><b class="mt" style="color:#7dd3fc;font-size:19px">Agent</b><small>Agent</small></span><span class="tech-box glass"><img decoding="async" src="icons/python.svg" alt="Python"><small>Python</small></span><span class="tech-box glass"><img decoding="async" src="icons/telegram.svg" alt="Telegram"><small>Telegram</small></span><span class="tech-box glass"><img decoding="async" src="icons/wordpress.svg" alt="WordPress"><small>WordPress</small></span><span class="tech-box glass"><img decoding="async" src="icons/woocommerce.svg" alt="WooCommerce"><small>WooCommerce</small></span><span class="tech-box glass"><img decoding="async" src="icons/javascript.svg" alt="JavaScript"><small>JavaScript</small></span><span class="tech-box glass"><img decoding="async" src="icons/php.svg" alt="PHP"><small>PHP</small></span><span class="tech-box glass"><img decoding="async" src="icons/html5.svg" alt="HTML5"><small>HTML5</small></span><span class="tech-box glass"><img decoding="async" src="icons/css3.svg" alt="CSS3"><small>CSS3</small></span><span class="tech-box glass"><img decoding="async" src="icons/mysql.svg" alt="MySQL"><small>MySQL</small></span><span class="tech-box glass"><img decoding="async" src="icons/postgresql.svg" alt="PostgreSQL"><small>PostgreSQL</small></span><span class="tech-box glass"><img decoding="async" src="icons/sqlite.svg" alt="SQLite"><small>SQLite</small></span><span class="tech-box glass"><img decoding="async" src="icons/fastapi.svg" alt="FastAPI"><small>FastAPI</small></span><span class="tech-box glass"><img decoding="async" src="icons/selenium.svg" alt="Selenium"><small>Selenium</small></span><span class="tech-box glass"><img decoding="async" src="icons/opencv.svg" alt="OpenCV"><small>OpenCV</small></span><span class="tech-box glass"><img decoding="async" src="icons/numpy.svg" alt="NumPy"><small>NumPy</small></span><span class="tech-box glass"><img decoding="async" src="icons/pandas.svg" alt="Pandas"><small>Pandas</small></span><span class="tech-box glass"><img decoding="async" src="icons/git.svg" alt="Git"><small>Git</small></span><span class="tech-box glass"><img decoding="async" src="icons/github.svg" alt="GitHub"><small>GitHub</small></span><span class="tech-box glass"><img decoding="async" src="icons/linux.svg" alt="Linux"><small>Linux</small></span><span class="tech-box glass"><img decoding="async" src="icons/docker.svg" alt="Docker"><small>Docker</small></span><span class="tech-box glass"><img decoding="async" src="icons/vscode.svg" alt="VS Code"><small>VS Code</small></span><span class="tech-box glass"><img decoding="async" src="icons/instagram.svg" alt="Instagram"><small>Instagram</small></span><span class="tech-box glass"><img decoding="async" src="icons/cloudflare.svg" alt="Cloudflare"><small>Cloudflare</small></span><span class="tech-box glass"><b class="mt">MT5</b><small>MetaTrader</small></span><span class="tech-box glass"><img decoding="async" src="icons/kotlin.svg" alt="Kotlin"><small>Kotlin</small></span><span class="tech-box glass"><img decoding="async" src="icons/jetpackcompose.svg" alt="Compose"><small>Compose</small></span><span class="tech-box glass"><img decoding="async" src="icons/materialdesign.svg" alt="Material 3"><small>Material 3</small></span><span class="tech-box glass"><img decoding="async" src="icons/android.svg" alt="Room"><small>Room</small></span><span class="tech-box glass"><img decoding="async" src="icons/gradle.svg" alt="Gradle"><small>Gradle</small></span><span class="tech-box glass"><img decoding="async" src="icons/githubactions.svg" alt="Actions"><small>Actions</small></span><span class="tech-box glass"><img decoding="async" src="icons/junit5.svg" alt="JUnit"><small>JUnit</small></span><span class="tech-box glass"><b class="mt" style="color:#3ddc84">AI</b><small>AI</small></span><span class="tech-box glass"><b class="mt" style="color:#7dd3fc;font-size:19px">Agent</b><small>Agent</small></span></div></div></div>
 
   <section id="about">
     
@@ -831,8 +851,8 @@
           <div class="vs-pname">PAR3A <span class="dot"></span></div>
           <div class="vs-prole">Python &amp; Telegram Bot Developer</div>
           <div class="vs-social">
-            <a href="https://github.com/iD-44955" aria-label="GitHub"><img src="icons/github.svg" alt=""></a>
-            <a href="https://t.me/iD_44955" aria-label="Telegram"><img src="icons/telegram.svg" alt=""></a>
+            <a href="https://github.com/iD-44955" aria-label="GitHub"><img decoding="async" src="icons/github.svg" alt=""></a>
+            <a href="https://t.me/iD_44955" aria-label="Telegram"><img decoding="async" src="icons/telegram.svg" alt=""></a>
             <a href="https://parscoders.com/resume/816590/plusteam" aria-label="ParsCoders"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></a>
           </div>
           <div class="vs-key">
@@ -851,29 +871,29 @@
     <h2>زندگی :</h2>
     <p class="sec-sub"></p>
     <div class="skill-grid">
-      <div class="skill-box glass"><img src="icons/python.svg" alt="Python" loading="lazy"><span>Python</span></div>
-      <div class="skill-box glass"><img src="icons/telegram.svg" alt="Telegram" loading="lazy"><span>Telegram</span></div>
-      <div class="skill-box glass"><img src="icons/wordpress.svg" alt="WordPress" loading="lazy"><span>WordPress</span></div>
-      <div class="skill-box glass"><img src="icons/woocommerce.svg" alt="WooCommerce" loading="lazy"><span>WooCommerce</span></div>
-      <div class="skill-box glass"><img src="icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div>
-      <div class="skill-box glass"><img src="icons/php.svg" alt="PHP" loading="lazy"><span>PHP</span></div>
-      <div class="skill-box glass"><img src="icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div>
-      <div class="skill-box glass"><img src="icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div>
-      <div class="skill-box glass"><img src="icons/mysql.svg" alt="MySQL" loading="lazy"><span>MySQL</span></div>
-      <div class="skill-box glass"><img src="icons/sqlite.svg" alt="SQLite" loading="lazy"><span>SQLite</span></div>
-      <div class="skill-box glass"><img src="icons/fastapi.svg" alt="FastAPI" loading="lazy"><span>FastAPI</span></div>
-      <div class="skill-box glass"><img src="icons/selenium.svg" alt="Selenium" loading="lazy"><span>Selenium</span></div>
-      <div class="skill-box glass"><img src="icons/git.svg" alt="Git" loading="lazy"><span>Git</span></div>
-      <div class="skill-box glass"><img src="icons/github.svg" alt="GitHub" loading="lazy"><span>GitHub</span></div>
-      <div class="skill-box glass"><img src="icons/linux.svg" alt="Linux" loading="lazy"><span>Linux</span></div>
-      <div class="skill-box glass"><img src="icons/docker.svg" alt="Docker" loading="lazy"><span>Docker</span></div>
-      <div class="skill-box glass"><img src="icons/opencv.svg" alt="OpenCV" loading="lazy"><span>OpenCV</span></div>
-      <div class="skill-box glass"><img src="icons/numpy.svg" alt="NumPy" loading="lazy"><span>NumPy</span></div>
-      <div class="skill-box glass"><img src="icons/pandas.svg" alt="Pandas" loading="lazy"><span>Pandas</span></div>
-      <div class="skill-box glass"><img src="icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div>
-      <div class="skill-box glass"><img src="icons/instagram.svg" alt="Instagram" loading="lazy"><span>Instagram</span></div>
-      <div class="skill-box glass"><img src="icons/cloudflare.svg" alt="Cloudflare" loading="lazy"><span>Cloudflare</span></div>
-      <div class="skill-box glass"><img src="icons/postgresql.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/python.svg" alt="Python" loading="lazy"><span>Python</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/telegram.svg" alt="Telegram" loading="lazy"><span>Telegram</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/wordpress.svg" alt="WordPress" loading="lazy"><span>WordPress</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/woocommerce.svg" alt="WooCommerce" loading="lazy"><span>WooCommerce</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/javascript.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/php.svg" alt="PHP" loading="lazy"><span>PHP</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/html5.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/css3.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/mysql.svg" alt="MySQL" loading="lazy"><span>MySQL</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/sqlite.svg" alt="SQLite" loading="lazy"><span>SQLite</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/fastapi.svg" alt="FastAPI" loading="lazy"><span>FastAPI</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/selenium.svg" alt="Selenium" loading="lazy"><span>Selenium</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/git.svg" alt="Git" loading="lazy"><span>Git</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/github.svg" alt="GitHub" loading="lazy"><span>GitHub</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/linux.svg" alt="Linux" loading="lazy"><span>Linux</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/docker.svg" alt="Docker" loading="lazy"><span>Docker</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/opencv.svg" alt="OpenCV" loading="lazy"><span>OpenCV</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/numpy.svg" alt="NumPy" loading="lazy"><span>NumPy</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/pandas.svg" alt="Pandas" loading="lazy"><span>Pandas</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/vscode.svg" alt="VS Code" loading="lazy"><span>VS Code</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/instagram.svg" alt="Instagram" loading="lazy"><span>Instagram</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/cloudflare.svg" alt="Cloudflare" loading="lazy"><span>Cloudflare</span></div>
+      <div class="skill-box glass"><img decoding="async" src="icons/postgresql.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div>
       <div class="skill-box glass"><b class="mt">MT5</b><span>MetaTrader</span></div>
       <div class="skill-box glass"><b class="mt" style="color:#3ddc84;font-size:30px">AI</b><span>AI</span></div>
       <div class="skill-box glass"><b class="mt" style="color:#7dd3fc;font-size:21px">Agent</b><span>Agent</span></div>
@@ -990,7 +1010,7 @@
 
   (function(){
     var box=document.getElementById('projScroll');
-    if(!box) return;
+    if(!box||window.matchMedia('(max-width:768px)').matches) return;
     box.addEventListener('wheel',function(e){
       var max=box.scrollHeight-box.clientHeight;
       var goingDown=e.deltaY>0, goingUp=e.deltaY<0;
@@ -1160,6 +1180,13 @@
   var q=new URLSearchParams(location.search).get('lang');
   var saved=null;try{saved=localStorage.getItem('par3a-lang');}catch(e){}
   apply((q==='en'||q==='ckb'||q==='fa')?q:(saved||document.documentElement.lang||'fa'));
+})();
+</script>
+<script>
+(function(){
+  if(!window.matchMedia('(max-width:768px)').matches||!('IntersectionObserver' in window))return;
+  var m=document.querySelector('.marquee');if(!m)return;
+  new IntersectionObserver(function(en){m.classList.toggle('paused',!en[0].isIntersecting)},{rootMargin:'80px'}).observe(m);
 })();
 </script>
 </body>
